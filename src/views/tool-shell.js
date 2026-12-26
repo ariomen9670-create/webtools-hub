@@ -11,6 +11,7 @@ export async function renderToolShell(container, tool, { favorites, onToggleFavo
   const favSet = new Set(favorites);
   const isFavorite = favSet.has(tool.id);
 
+  const favLabel = el('span', {}, isFavorite ? 'Favourited' : 'Favourite');
   const favBtn = el(
     'button',
     {
@@ -25,14 +26,8 @@ export async function renderToolShell(container, tool, { favorites, onToggleFavo
       },
     },
     createIcon('star', 15),
-    (favLabelEl()),
+    favLabel,
   );
-
-  let favLabel;
-  function favLabelEl() {
-    favLabel = el('span', {}, isFavorite ? 'Favourited' : 'Favourite');
-    return favLabel;
-  }
 
   const breadcrumb = el(
     'nav',

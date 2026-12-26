@@ -15,6 +15,8 @@ export function el(tag, attrs = {}, ...children) {
 
       if (key === 'className' || key === 'class') {
         node.className = String(value);
+      } else if (key === 'htmlFor') {
+        node.setAttribute('for', String(value));
       } else if (key === 'dataset' && typeof value === 'object') {
         for (const [dKey, dVal] of Object.entries(value)) {
           if (dVal !== null && dVal !== undefined) {

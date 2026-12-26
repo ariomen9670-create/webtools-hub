@@ -8,13 +8,11 @@ and zero broken internal links, and saves screenshots for visual inspection.
 """
 from __future__ import annotations
 
-import base64
 import functools
 import http.server
 import os
 import socketserver
 import threading
-import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -23,7 +21,7 @@ SCREENSHOT_DIR = Path(
     os.environ.get("WEBTOOLS_SCREENSHOT_DIR", str(REPO_ROOT / "test-results" / "screenshots"))
 )
 
-# Tiny valid 80x60 solid PNG generated in pure Python (zlib + struct) — no external libs needed.
+# Tiny valid PNG generated in pure Python (zlib + struct) — no external libs needed.
 def make_test_png_bytes(width: int = 120, height: int = 80) -> bytes:
     import struct
     import zlib
@@ -32,11 +30,6 @@ def make_test_png_bytes(width: int = 120, height: int = 80) -> bytes:
         crc = zlib.crc32(ctype + data) & 0xFFFFFFFF
         return struct.pack("!I", len(data)) + ctype + data + struct.pack("!I", crc)
 
-    raw_rows = b"".join(
-        b"\x00" + bytes(((x * 2) % 256, (y * 3) % 256, 200) for x in range(width) for _ in (0,))
-        for y in range(height)
-    )
-    # Build properly as flat bytes
     rows = bytearray()
     for y in range(height):
         rows.append(0)
@@ -141,17 +134,20 @@ def run():
 
             # Category filter & favourites persistence
             page.click('[data-filter-category="developer"]')
-            page.wait_for_selector('#tool-grid .tool-card')
+            page.wait_for_selector('#catalog-heading:has-text("Developer tools")')
             assert page.locator("#tool-grid .tool-card").count() == 6
             page.click('[data-tool-id="json-formatter"] .fav-btn')
+            page.wait_for_selector('[data-tool-id="json-formatter"] .fav-btn[aria-pressed="true"]')
             page.click('[data-filter-category="favorites"]')
+            page.wait_for_selector('#catalog-heading:has-text("Favourites")')
             assert page.locator("#tool-grid .tool-card").count() == 1
             page.reload()
-            page.wait_for_selector('#tool-grid .tool-card')
+            page.wait_for_selector('#catalog-heading:has-text("Favourites")')
             assert page.locator("#tool-grid .tool-card").count() == 1
             page.click('[data-filter-category="all"]')
             page.wait_for_selector("#favorites-heading")
             page.click('[data-tool-id="json-formatter"] .fav-btn >> nth=0')
+            page.wait_for_function('() => !document.querySelector("#favorites-heading")')
             passed.append("Category filters & favourites")
 
             # 2. Check all responsive widths on home
@@ -293,7 +289,11 @@ def run():
             page.check("#pw-lower")
             page.check("#pw-numbers")
             assert page.locator("#pw-list .password-row").count() == 5
+            page.click("#theme-toggle")
+            page.wait_for_timeout(300)
             page.screenshot(path=str(SCREENSHOT_DIR / "tool-password-dark-1440.png"), full_page=True)
+            page.click("#theme-toggle")
+            page.wait_for_timeout(200)
             passed.append("Password Generator")
 
             # Tool 10: Image Compressor

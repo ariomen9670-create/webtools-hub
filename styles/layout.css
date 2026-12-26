@@ -92,6 +92,27 @@
   }
 }
 
+.header-fav-label {
+  display: none;
+}
+
+@media (min-width: 420px) {
+  .header-fav-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 419px) {
+  #header-favorites-link {
+    width: 32px;
+    padding: 0;
+  }
+
+  .header-inner {
+    gap: var(--space-2);
+  }
+}
+
 /* Main */
 .site-main {
   flex: 1;
