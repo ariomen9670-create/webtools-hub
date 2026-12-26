@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="WebTools Hub is a fast, private, browser-based utility suite with 15 text, developer, security, image, and everyday tools. Zero uploads, zero accounts."
+    />
+    <meta name="theme-color" content="#1D4ED8" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <title>WebTools Hub — Browser-Based Utility Platform</title>
+    <script src="./src/theme-init.js"></script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="app" class="app-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#/" class="brand" id="brand-link" aria-label="WebTools Hub home">
+            <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+            <span>WebTools Hub</span>
+          </a>
+
+          <form class="header-search-wrap" id="header-search-form" role="search">
+            <label for="header-search-input" class="sr-only">Search tools</label>
+            <span class="search-box-icon" id="header-search-icon" aria-hidden="true"></span>
+            <input
+              id="header-search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search 15 tools..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </form>
+
+          <div class="header-actions">
+            <a href="#/category/favorites" class="btn btn-ghost btn-sm" id="header-favorites-link" aria-label="Favourites">
+              <span id="header-fav-icon" aria-hidden="true"></span>
+              <span class="header-fav-label">Favourites</span>
+            </a>
+            <button
+              type="button"
+              id="theme-toggle"
+              class="btn btn-icon btn-sm"
+              aria-label="Switch to dark theme"
+              title="Toggle theme"
+            ></button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="site-main" tabindex="-1">
+        <div class="container" id="view-root">
+          <p class="loading-state">Loading WebTools Hub…</p>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>WebTools Hub · All processing runs locally in your browser. Nothing is uploaded.</p>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#/">All tools</a>
+            <a href="#/category/developer">Developer</a>
+            <a href="#/category/security">Security</a>
+            <a href="#/category/image">Image</a>
+            <a href="./404.html">404 page</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="container">
+        <p class="alert alert-error">WebTools Hub requires JavaScript to run utility tools inside your browser.</p>
+      </div>
+    </noscript>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

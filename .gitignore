@@ -1,0 +1,28 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / test artifacts
+node_modules/
+coverage/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment / secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary files
+tmp/
+*.log
