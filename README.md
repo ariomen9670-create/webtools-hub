@@ -1,6 +1,27 @@
 # WebTools Hub
 
+[![Visit Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-2ea44f?style=flat-square&logo=github)](https://ariomen9670-create.github.io/webtools-hub/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20%20(tests)-339933?style=flat-square&logo=node.js&logoColor=white)
+
 A fast, privacy-first, all-in-one online utility platform built with **HTML5, CSS3, and vanilla JavaScript (ES6 modules)**. No installation, no account, no backend, and zero runtime CDN requests. Every input and file is processed locally in your browser and never uploaded.
+
+**Visit Site:** [https://ariomen9670-create.github.io/webtools-hub/](https://ariomen9670-create.github.io/webtools-hub/)
+
+## Table of Contents
+
+- [Features](#features)
+- [Tools Included](#tools-included)
+- [Quick Start](#quick-start)
+- [Running Tests](#running-tests)
+- [Architecture & Adding a New Tool](#architecture--adding-a-new-tool)
+- [Key Design Decisions](#key-design-decisions)
+- [Contributing](#contributing)
+- [Licenses](#licenses)
+- [Author](#author)
 
 ## Features
 
@@ -121,3 +142,14 @@ To add a new tool:
 - **Third-party open-source components**: see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
   - `qrcode-generator` v2.0.4 by Kazuhiko Arase — MIT License (`vendor/qrcode.mjs`, `vendor/qrcode_UTF8.mjs`)
   - Lucide icon SVG path definitions — ISC License (`src/core/icons.js`)
+
+## Contributing
+
+1. Fork the repository and create a feature branch (`git checkout -b feature/new-tool`).
+2. Place pure logic in `lib/<category>.js` with unit tests under `tests/unit/`, and mount UI via `src/tools/<category>/<tool-id>.js` without `innerHTML` or external runtime requests.
+3. Register the tool in `src/registry.js` and run `npm test` (and `npm run test:e2e` if Playwright is installed) before opening a pull request.
+
+## Author
+
+**Lalit Kumar** — [@ariomen9670-create](https://github.com/ariomen9670-create)
+
